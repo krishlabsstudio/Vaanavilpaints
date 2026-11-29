@@ -3664,3 +3664,107 @@ section.s{padding:2rem 0}
 .password-toggle-btn:hover {
   color: #d4af37;
 }
+
+/* =========================================
+VAANAVIL PAINTS - MOBILE HEADER FIX
+========================================= */
+
+@media (max-width: 959px) {
+.vp-site .bar {
+min-height: 66px;
+gap: 8px;
+justify-content: space-between;
+}
+
+.vp-site nav.main {
+display: none !important;
+}
+
+.vp-site .hdr-actions {
+margin-left: auto;
+gap: 5px;
+flex-shrink: 0;
+}
+
+.vp-site .vp-header-wa {
+display: none !important;
+}
+
+.vp-site .burger {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+width: 42px;
+min-width: 42px;
+height: 42px;
+min-height: 42px;
+}
+
+.vp-site .mobile-nav {
+display: grid;
+}
+
+.vp-site .mobile-nav.open {
+display: grid;
+}
+}
+
+@media (min-width: 960px) {
+.vp-site .burger {
+display: none !important;
+}
+
+.vp-site .mobile-nav,
+.vp-site .mobile-nav.open {
+display: none !important;
+}
+
+.vp-site .vp-header-wa {
+display: inline-flex !important;
+}
+}
+
+@media (max-width: 420px) {
+.vp-site .bar {
+gap: 4px;
+}
+
+.vp-site .vp-brand {
+gap: 4px;
+}
+
+.vp-site .vp-brand img {
+width: 48px;
+}
+
+.vp-site .vp-brand-name {
+font-size: 13px;
+}
+
+.vp-site .vp-brand-name strong {
+font-size: 12px;
+}
+
+.vp-site .hdr-actions {
+gap: 2px;
+}
+
+.vp-site .lang {
+padding: 4px 7px;
+font-size: 11px;
+}
+
+.vp-site .cart-link,
+.vp-site .header-wishlist,
+.vp-site .profile-link {
+width: 34px;
+min-width: 34px;
+height: 38px;
+}
+
+.vp-site .burger {
+width: 38px;
+min-width: 38px;
+}
+}

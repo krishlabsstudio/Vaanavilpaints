@@ -10,7 +10,10 @@ function AppPopup() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (s.popup_enabled !== "true" || sessionStorage.getItem("vp_popup_closed")) return;
+    if (
+  !(s.popup_enabled === true || s.popup_enabled === "true") ||
+  sessionStorage.getItem("vp_popup_closed")
+) return;
     if (!window.matchMedia("(max-width: 767px)").matches) return;
     const id = setTimeout(() => setShow(true), 2500);
     return () => clearTimeout(id);
