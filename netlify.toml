@@ -3,40 +3,32 @@
   command = "npm run build"
   publish = "dist"
 
-# Replace YOUR-RENDER-SERVICE with your Render service name.
+# Backend API Proxy
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-RENDER-SERVICE.onrender.com/api/:splat"
+  to = "https://backendvaanavil.onrender.com/api/:splat"
   status = 200
   force = true
 
-[[redirects]]
-  from = "/sitemap.xml"
-  to = "https://YOUR-RENDER-SERVICE.onrender.com/sitemap.xml"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/robots.txt"
-  to = "https://YOUR-RENDER-SERVICE.onrender.com/robots.txt"
-  status = 200
-  force = true
-
+# Backend Uploads Proxy
 [[redirects]]
   from = "/uploads/*"
-  to = "https://YOUR-RENDER-SERVICE.onrender.com/uploads/:splat"
+  to = "https://backendvaanavil.onrender.com/uploads/:splat"
   status = 200
   force = true
 
+# React SPA Routing
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
+# Asset Caching
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/images/*"
   [headers.values]
