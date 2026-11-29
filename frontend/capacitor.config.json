@@ -1,0 +1,12 @@
+{
+  "appId": "in.vaanavilpaints.app",
+  "appName": "Vaanavil Paints",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#4A0925",
+      "showSpinner": false
+    }
+  }
+}

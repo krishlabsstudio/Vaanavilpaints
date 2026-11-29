@@ -1,0 +1,140 @@
+.vp-app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: radial-gradient(
+    circle at center,
+    #751238 0%,
+    #4a0925 55%,
+    #250313 100%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: splashBackground 0.8s ease;
+}
+
+.vp-splash-content {
+  width: 100%;
+  text-align: center;
+  padding: 25px;
+}
+
+.vp-splash-logo {
+  width: 155px;
+  height: 155px;
+  margin: 0 auto 25px;
+
+  animation: vLogoReveal 1.2s ease both;
+}
+
+.vp-splash-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vp-v-outer {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: drawV 1.5s ease forwards;
+}
+
+.vp-v-inner {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: drawV 1.5s ease 0.4s forwards;
+}
+
+.vp-splash-title {
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 7px;
+  margin: 0;
+
+  animation: textReveal 1s ease 0.7s both;
+}
+
+.vp-splash-subtitle {
+  color: #d4af62;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 8px;
+
+  animation: textReveal 1s ease 1s both;
+}
+
+.vp-splash-loader {
+  width: 175px;
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 45px auto 15px;
+}
+
+.vp-splash-loader span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    #d4af62,
+    #fff1b5,
+    #d4af62
+  );
+
+  animation: loadingMove 1.2s ease-in-out infinite;
+}
+
+.vp-splash-loading {
+  color: #e8c986;
+  font-size: 12px;
+  letter-spacing: 1px;
+  animation: textReveal 1s ease 1.2s both;
+}
+
+@keyframes drawV {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vLogoReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loadingMove {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes splashBackground {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
