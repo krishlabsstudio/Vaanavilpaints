@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useSettings, useCart, useAuth, useWishlist } from "../store";
 import { useLang, useT, L, WhatsAppButton, WhatsAppIcon, Img } from "./shared";
@@ -153,11 +154,55 @@ export default function Layout({ lang }) {
 
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  // Android App Back Button Navigation
+useEffect(() => {
+  if (!isNativeApp) return;
+
+  let subscription;
+  let cancelled = false;
+
+  const handleBackButton = async () => {
+    // If side menu is open, close it first
+    if (open) {
+      setOpen(false);
+      return;
+    }
+
+    // Check whether current page is Home
+    const homePath = L(lang, "");
+
+    const currentPath = pathname.replace(/\/+$/, "");
+    const normalizedHome = homePath.replace(/\/+$/, "");
+
+    if (currentPath !== normalizedHome) {
+      // Navigate directly to Home
+      navigate(homePath, { replace: true });
+    } else {
+      // Exit app only from Home page
+      await App.exitApp();
+    }
+  };
+
+  App.addListener("backButton", handleBackButton).then((listener) => {
+    if (cancelled) {
+      listener.remove();
+    } else {
+      subscription = listener;
+    }
+  });
+
+  return () => {
+    cancelled = true;
+    subscription?.remove();
+  };
+}, [open, pathname, lang, navigate]);
 
   const bare = pathname.replace(/^\/(en|ta)/, "");
   const other = lang === "en" ? "ta" : "en";

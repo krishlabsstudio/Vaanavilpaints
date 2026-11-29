@@ -3768,3 +3768,179 @@ width: 38px;
 min-width: 38px;
 }
 }
+
+/* =========================================
+   VAANAVIL PAINTS - ACCOUNT MOBILE FIX
+   Final responsive override
+========================================= */
+
+.vp-account,
+.vp-account-container,
+.vp-account-layout,
+.vp-account-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vp-account-container {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 850px) {
+
+  .vp-account {
+    width: 100% !important;
+    padding: 18px 0 40px !important;
+    overflow-x: hidden;
+  }
+
+  .vp-account-container {
+    width: 94% !important;
+    max-width: 100% !important;
+  }
+
+  .vp-account-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+    width: 100% !important;
+  }
+
+  .vp-sidebar {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px !important;
+  }
+
+  .vp-user-card {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .vp-menu-title {
+    display: none !important;
+  }
+
+  .vp-account-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 8px !important;
+    padding: 14px 2px 8px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+  }
+
+  .vp-account-menu::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .vp-account-menu button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 10px 14px !important;
+    border-radius: 30px !important;
+  }
+
+  .vp-account-menu button::before,
+  .vp-menu-arrow {
+    display: none !important;
+  }
+
+  .vp-logout {
+    width: 100% !important;
+    margin-top: 12px !important;
+    text-align: center !important;
+  }
+
+  .vp-account-main {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .vp-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .vp-stat-card {
+    min-width: 0 !important;
+    padding: 14px 10px !important;
+  }
+
+  .vp-content-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .vp-welcome {
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 550px) {
+
+  .vp-account-container {
+    width: 93% !important;
+  }
+
+  .vp-welcome {
+    padding: 22px 17px !important;
+  }
+
+  .vp-welcome h1 {
+    font-size: 23px !important;
+  }
+
+  .vp-welcome-decoration {
+    display: none !important;
+  }
+
+  .vp-stats-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .vp-stat-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 15px !important;
+  }
+
+  .vp-section-heading {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .vp-card-heading {
+    flex-wrap: wrap !important;
+  }
+
+  .vp-order-item {
+    flex-wrap: wrap !important;
+  }
+
+  .vp-order-details {
+    flex: 1 1 120px !important;
+  }
+
+  .vp-order-right {
+    margin-left: auto !important;
+  }
+
+  .vp-profile-info {
+    flex-wrap: wrap !important;
+  }
+
+  .vp-promo-card {
+    flex-wrap: wrap !important;
+  }
+}
