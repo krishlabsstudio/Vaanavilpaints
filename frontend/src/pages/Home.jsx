@@ -23,7 +23,7 @@ export default function Home() {
     jsonLd: businessLd(s, base)
   });
 
-  const featured = (prods.data || []).filter((p) => p.featured).slice(0, 4);
+  const featured = (prods.data || []).filter((p) => p.featured).slice(0, 8);
   const galleryItems = (gallery.data || []).slice(0, 6);
   const posts = (blog.data || []).slice(0, 3);
   const cats = [...new Set((prods.data || []).map((p) => p.category).filter(Boolean))].map((name) => {
