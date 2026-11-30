@@ -98,18 +98,70 @@ export function Stat({ label, value, money, icon, tone = "gold", sub }) {
 }
 export function Modal({ open, onClose, title, size = "", children, footer }) {
   const ref = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  // Keep the latest onClose callback without restarting the modal effect
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
-    const k = (e) => e.key === "Escape" && onClose(); document.addEventListener("keydown", k);
-    const prev = document.body.style.overflow; document.body.style.overflow = "hidden"; ref.current?.focus();
-    return () => { document.removeEventListener("keydown", k); document.body.style.overflow = prev; };
-  }, [open, onClose]);
+
+    const k = (e) => {
+      if (e.key === "Escape") {
+        onCloseRef.current?.();
+      }
+    };
+
+    document.addEventListener("keydown", k);
+
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // Focus the modal only when it opens
+    ref.current?.focus();
+
+    return () => {
+      document.removeEventListener("keydown", k);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   if (!open) return null;
-  return <div className="ax-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-    <div className={"ax-modal " + size} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
-      <header><h3>{title}</h3><button className="ax-btn ghost ic" onClick={onClose} aria-label="Close"><Icon n="x" size={16} /></button></header>
-      <div className="mb">{children}</div>{footer && <footer>{footer}</footer>}
-    </div></div>;
+
+  return (
+    <div
+      className="ax-back"
+      onMouseDown={(e) =>
+        e.target === e.currentTarget && onCloseRef.current?.()
+      }
+    >
+      <div
+        className={"ax-modal " + size}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        ref={ref}
+      >
+        <header>
+          <h3>{title}</h3>
+          <button
+            className="ax-btn ghost ic"
+            onClick={() => onCloseRef.current?.()}
+            aria-label="Close"
+          >
+            <Icon n="x" size={16} />
+          </button>
+        </header>
+
+        <div className="mb">{children}</div>
+
+        {footer && <footer>{footer}</footer>}
+      </div>
+    </div>
+  );
 }
 
 /* ---------- admin context: token-bound API (auto sign-out on 401), toasts, confirm dialog ---------- */

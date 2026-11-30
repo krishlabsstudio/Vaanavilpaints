@@ -11,6 +11,11 @@ from .admin_migrate import ensure_columns
 from .routers import public, auth, admin, seo
 
 app = FastAPI(title="Vaanavil Paints API", docs_url=None, redoc_url=None, openapi_url=None)
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 app.add_middleware(CORSMiddleware, allow_origins=config.FRONTEND_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 if config.CLOUDINARY_READY:

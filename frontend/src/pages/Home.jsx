@@ -737,31 +737,66 @@ export default function Home() {
           <div className="vp-packs-grid">
 
             {[
-              {
-                image: "vaanavil-emulsion-20-litre-6-year-warranty-bucket",
-                alt: "Vaanavil Emulsion 20 litre pack",
-                title: "Vaanavil Emulsion",
-                subtitle: "6 Year Warranty",
-                badge: "Best Seller"
-              },
-              {
-                image: "vaanavil-mano-weather-2-in-1-emulsion-20-litre",
-                alt: "Vaanavil Mano Weather 2 in 1 emulsion 20 litre pack",
-                title: "Vaanavil Mano Weather",
-                subtitle: "2 in 1 Emulsion"
-              },
-              {
-                image: "vaanavil-mano-gold-2-in-1-emulsion-20-litre",
-                alt: "Vaanavil Mano Gold 2 in 1 emulsion 20 litre pack",
-                title: "Vaanavil Mano Gold",
-                subtitle: "2 in 1 Emulsion"
-              },
-              {
-                image: "vaanavil-emulsion-20-litre-green-bucket",
-                alt: "Vaanavil Emulsion 20 litre green bucket",
-                title: "Vaanavil Emulsion",
-                subtitle: "20 Litre Pack"
-              }
+  // Existing Paint Packs
+  {
+    image: "vaanavil-emulsion-20-litre-6-year-warranty-bucket",
+    alt: "Vaanavil Emulsion 20 litre pack",
+    title: "Vaanavil Emulsion",
+    subtitle: "6 Year Warranty",
+    badge: "Best Seller"
+  },
+  {
+    image: "vaanavil-mano-weather-2-in-1-emulsion-20-litre",
+    alt: "Vaanavil Mano Weather 2 in 1 emulsion 20 litre pack",
+    title: "Vaanavil Mano Weather",
+    subtitle: "2 in 1 Emulsion",
+    badge: "Popular"
+  },
+  {
+    image: "vaanavil-mano-gold-2-in-1-emulsion-20-litre",
+    alt: "Vaanavil Mano Gold 2 in 1 emulsion 20 litre pack",
+    title: "Vaanavil Mano Gold",
+    subtitle: "2 in 1 Emulsion",
+    badge: "Premium"
+  },
+  {
+    image: "vaanavil-emulsion-20-litre-green-bucket",
+    alt: "Vaanavil Emulsion 20 litre green bucket",
+    title: "Vaanavil Emulsion",
+    subtitle: "20 Litre Pack",
+    badge: "Value Pack"
+  },
+
+  // New Paint Packs
+  {
+    image: "vaanavil-mano-gold-2-in-1-emulsion-20l-yellow.png",
+    alt: "Vaanavil Mano Gold 2 in 1 emulsion yellow bucket 20 litre",
+    title: "Mano Gold",
+    subtitle: "2 in 1 Emulsion · Yellow",
+    badge: "Rich Finish"
+  },
+  {
+    image: "vaanavil-mano-weather-2-in-1-emulsion-20l-green.png",
+    alt: "Vaanavil Mano Weather 2 in 1 emulsion green bucket 20 litre",
+    title: "Mano Weather",
+    subtitle: "2 in 1 Emulsion · Green",
+    badge: "Popular Choice"
+  },
+  {
+    image: "vaanavil-mano-weather-2-in-1-emulsion-20l-blue.png",
+    alt: "Vaanavil Mano Weather 2 in 1 emulsion blue bucket 20 litre",
+    title: "Mano Weather",
+    subtitle: "2 in 1 Emulsion · Blue",
+    badge: "All Weather"
+  },
+  {
+    image: "vaanavil-cement-primer-water-base-20l.png",
+    alt: "Vaanavil cement primer water base 20 litre bucket",
+    title: "Cement Primer",
+    subtitle: "Water Base · 20 Litre",
+    badge: "Essential"
+  }
+
             ].map((p, i) => (
               <article
                 className="vp-pack-card"
@@ -782,7 +817,7 @@ export default function Home() {
 
                   <Img
                     className="vp-pack-product-image"
-                    src={`/images/${p.image}.webp`}
+                    src={`/images/${p.image.includes(".") ? p.image : `${p.image}.webp`}`}
                     alt={p.alt}
                     w={600}
                     h={450}
