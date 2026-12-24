@@ -9,3 +9,4 @@ bcrypt==4.2.0
 python-multipart==0.0.12
 cloudinary==1.41.0
 Pillow==10.4.0
+alembic==1.14.0
